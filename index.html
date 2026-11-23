@@ -1,5 +1,4 @@
 <!doctype html>
-<!-- Karthubben v1.8: enhetlig behörighetsmärkning för begränsade tjänster -->
 <html lang="sv">
 <head>
   <meta charset="utf-8">
@@ -9,11 +8,12 @@
   <meta name="theme-color" content="#131318" media="(prefers-color-scheme: dark)">
   <title>Karthubben | Hallstahammars kommun</title>
 
-  <!-- Behåller samma lokala profilresurser som den nuvarande hubben. -->
   <link rel="icon" type="image/svg+xml" href="https://hallstahammar.github.io/hub/material-map.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,75..125,300..800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,-25..200&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,75..125,300..800&amp;display=swap">
+  <!-- Vid en ny symbol: lägg även till namnet i icon_names i bokstavsordning. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..32,430..520,0..1,25..100&amp;icon_names=architecture,arrow_outward,badge,close,cloud_lock,content_copy,download,help,lock,manage_search,map,public,receipt_long,square_foot,view_in_ar&amp;display=block">
 
   <style>
     :root {
@@ -24,14 +24,6 @@
       --md-sys-color-on-primary: #ffffff;
       --md-sys-color-primary-container: #dfe1ff;
       --md-sys-color-on-primary-container: #07145f;
-      --md-sys-color-secondary: #76536f;
-      --md-sys-color-on-secondary: #ffffff;
-      --md-sys-color-secondary-container: #ffd7f2;
-      --md-sys-color-on-secondary-container: #2d112a;
-      --md-sys-color-tertiary: #006b5e;
-      --md-sys-color-on-tertiary: #ffffff;
-      --md-sys-color-tertiary-container: #78f8df;
-      --md-sys-color-on-tertiary-container: #00201a;
       --md-sys-color-surface: #fdf8ff;
       --md-sys-color-surface-container-low: #f7f2fa;
       --md-sys-color-surface-container: #f1ecf4;
@@ -39,25 +31,7 @@
       --md-sys-color-surface-container-highest: #e5e0e8;
       --md-sys-color-on-surface: #1c1b20;
       --md-sys-color-on-surface-variant: #46464f;
-      --md-sys-color-outline: #777680;
       --md-sys-color-outline-variant: #c7c5d0;
-      --md-sys-color-shadow: #000000;
-
-      /* Expressiva tonala ytor */
-      --card-map: #dfe2ff;
-      --card-map-ink: #101b63;
-      --card-portal: #ffd8ea;
-      --card-portal-ink: #3a1028;
-      --card-scene: #a9f2e4;
-      --card-scene-ink: #00372f;
-      --card-plans: #eddcff;
-      --card-plans-ink: #30164c;
-      --card-data: #e0efaa;
-      --card-data-ink: #243100;
-      --card-public: #d2e4ff;
-      --card-public-ink: #092b4f;
-      --card-lot: #ffdfae;
-      --card-lot-ink: #392a00;
 
       --font: "Roboto Flex", Roboto, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --ease-expressive: cubic-bezier(.2, 0, 0, 1);
@@ -74,14 +48,6 @@
         --md-sys-color-on-primary: #102575;
         --md-sys-color-primary-container: #2b409d;
         --md-sys-color-on-primary-container: #dfe1ff;
-        --md-sys-color-secondary: #e5bad9;
-        --md-sys-color-on-secondary: #44263f;
-        --md-sys-color-secondary-container: #5d3c57;
-        --md-sys-color-on-secondary-container: #ffd7f2;
-        --md-sys-color-tertiary: #59dcc6;
-        --md-sys-color-on-tertiary: #00372f;
-        --md-sys-color-tertiary-container: #005047;
-        --md-sys-color-on-tertiary-container: #78f8df;
         --md-sys-color-surface: #131318;
         --md-sys-color-surface-container-low: #1c1b20;
         --md-sys-color-surface-container: #201f25;
@@ -89,22 +55,7 @@
         --md-sys-color-surface-container-highest: #36343a;
         --md-sys-color-on-surface: #e5e1e9;
         --md-sys-color-on-surface-variant: #c8c5d0;
-        --md-sys-color-outline: #918f99;
         --md-sys-color-outline-variant: #46464f;
-        --card-map: #293d98;
-        --card-map-ink: #f0f1ff;
-        --card-portal: #62374e;
-        --card-portal-ink: #ffeaf3;
-        --card-scene: #005e53;
-        --card-scene-ink: #d5fff6;
-        --card-plans: #503669;
-        --card-plans-ink: #f6eaff;
-        --card-data: #3d4c0b;
-        --card-data-ink: #f1ffc1;
-        --card-public: #234869;
-        --card-public-ink: #e7f2ff;
-        --card-lot: #594413;
-        --card-lot-ink: #ffebc3;
         --shadow-1: 0 1px 3px rgb(0 0 0 / .35);
         --shadow-2: 0 4px 12px rgb(0 0 0 / .32);
       }
@@ -115,15 +66,12 @@
     }
 
     html {
-      min-width: 320px;
       background: var(--md-sys-color-surface);
-      scroll-behavior: smooth;
     }
 
     body {
       min-height: 100svh;
       margin: 0;
-      overflow-x: hidden;
       background:
         radial-gradient(circle at 8% 2%, color-mix(in srgb, var(--md-sys-color-primary-container) 45%, transparent) 0, transparent 28rem),
         var(--md-sys-color-surface);
@@ -140,7 +88,17 @@
     }
 
     button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      min-height: 2.75rem;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
       font: inherit;
+      cursor: pointer;
+      transition: background-color 160ms ease;
     }
 
     .material-symbols-rounded {
@@ -155,9 +113,7 @@
       letter-spacing: normal;
       text-transform: none;
       white-space: nowrap;
-      word-wrap: normal;
       direction: ltr;
-      -webkit-font-feature-settings: "liga";
       -webkit-font-smoothing: antialiased;
       font-feature-settings: "liga";
       font-variation-settings: "FILL" 1, "wght" 450, "GRAD" 50, "opsz" 24;
@@ -182,53 +138,26 @@
       transform: translate(-50%, 0);
     }
 
-    .top-app-bar {
+    .top-app-bar, .page-shell {
       width: min(calc(100% - 2rem), var(--content-width));
-      min-height: 4rem;
       margin-inline: auto;
-      padding: .6rem 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
     }
 
-    .brand {
-      min-width: 0;
+    .top-app-bar {
+      min-height: 4rem;
+      padding: .6rem 0;
       display: flex;
       align-items: center;
       gap: 1rem;
     }
 
     .municipal-logo {
+      display: block;
       width: clamp(9.25rem, 18vw, 12.5rem);
       height: auto;
       max-height: 2.5rem;
       object-fit: contain;
       object-position: left center;
-    }
-
-    .municipal-logo.logo-dark {
-      display: none;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root .municipal-logo.logo-light {
-        display: none;
-      }
-
-      :root .municipal-logo.logo-dark {
-        display: block;
-      }
-    }
-
-    .brand-fallback {
-      display: none;
-      font-size: 1rem;
-      font-variation-settings: "wdth" 90;
-      font-weight: 750;
-      letter-spacing: .035em;
-      text-transform: uppercase;
     }
 
     .brand-divider {
@@ -255,14 +184,12 @@
       letter-spacing: -.01em;
     }
 
-    .hub-card:focus-visible {
+    :is(.hub-card, button):focus-visible {
       outline: 3px solid var(--md-sys-color-primary);
       outline-offset: 3px;
     }
 
     .page-shell {
-      width: min(calc(100% - 2rem), var(--content-width));
-      margin-inline: auto;
       padding: clamp(1.25rem, 3vh, 2.25rem) 0 max(1.5rem, env(safe-area-inset-bottom));
     }
 
@@ -319,24 +246,20 @@
       font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 25, "opsz" 20;
     }
 
-    .featured-grid {
+    .featured-grid, .tool-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: .85rem;
     }
 
     .hub-card {
-      --card-bg: var(--md-sys-color-surface-container);
-      --card-ink: var(--md-sys-color-on-surface);
       position: relative;
       isolation: isolate;
       min-width: 0;
       overflow: hidden;
-      color: var(--card-ink);
-      background: var(--card-bg);
+      color: var(--card-ink, var(--md-sys-color-on-surface));
+      background: var(--card-bg, var(--md-sys-color-surface-container));
       text-decoration: none;
-      box-shadow: none;
-      transform: translateZ(0);
       transition:
         transform 420ms var(--ease-emphasized),
         box-shadow 240ms var(--ease-expressive),
@@ -357,7 +280,6 @@
     .hub-card:hover {
       z-index: 2;
       box-shadow: var(--shadow-2);
-      transform: translateY(-3px);
     }
 
     .hub-card:hover::after {
@@ -366,8 +288,30 @@
 
     .hub-card:active {
       box-shadow: var(--shadow-1);
-      transform: translateY(0) scale(.985);
       transition-duration: 110ms;
+    }
+
+    /* Kortens bakgrund och text, i samma ordning som på sidan. */
+    .map-card { --card-bg: #dfe2ff; --card-ink: #101b63; }
+    .scene-card { --card-bg: #a9f2e4; --card-ink: #00372f; }
+    .portal-card { --card-bg: #ffd8ea; --card-ink: #3a1028; }
+    .tool-plans { --card-bg: #eddcff; --card-ink: #30164c; }
+    .tool-invoice { --card-bg: #ffddd3; --card-ink: #49261c; }
+    .tool-data { --card-bg: #e0efaa; --card-ink: #243100; }
+    .tool-public { --card-bg: #d2e4ff; --card-ink: #092b4f; }
+    .tool-lot { --card-bg: #ffdfae; --card-ink: #392a00; }
+    .tool-register { --card-bg: #cfeacf; --card-ink: #1b3821; }
+
+    @media (prefers-color-scheme: dark) {
+      .map-card { --card-bg: #293d98; --card-ink: #f0f1ff; }
+      .scene-card { --card-bg: #005e53; --card-ink: #d5fff6; }
+      .portal-card { --card-bg: #62374e; --card-ink: #ffeaf3; }
+      .tool-plans { --card-bg: #503669; --card-ink: #f6eaff; }
+      .tool-invoice { --card-bg: #633b30; --card-ink: #ffeae3; }
+      .tool-data { --card-bg: #3d4c0b; --card-ink: #f1ffc1; }
+      .tool-public { --card-bg: #234869; --card-ink: #e7f2ff; }
+      .tool-lot { --card-bg: #594413; --card-ink: #ffebc3; }
+      .tool-register { --card-bg: #2d4d32; --card-ink: #e1f5df; }
     }
 
     .featured-card {
@@ -379,28 +323,16 @@
     }
 
     .map-card {
-      --card-bg: var(--card-map);
-      --card-ink: var(--card-map-ink);
       border-radius: 3rem 3rem 1.35rem 3rem;
     }
 
-    .map-card:hover { border-radius: 2rem 3rem 2rem 3rem; }
-
     .portal-card {
-      --card-bg: var(--card-portal);
-      --card-ink: var(--card-portal-ink);
       border-radius: 3rem 1.35rem 3rem 3rem;
     }
 
-    .portal-card:hover { border-radius: 3rem 2.4rem 3rem 2.4rem; }
-
     .scene-card {
-      --card-bg: var(--card-scene);
-      --card-ink: var(--card-scene-ink);
       border-radius: 1.35rem 3rem 3rem 3rem;
     }
-
-    .scene-card:hover { border-radius: 2.4rem 3rem 2.4rem 3rem; }
 
     .card-topline {
       position: relative;
@@ -460,26 +392,26 @@
       text-wrap: pretty;
     }
 
-    .card-open-icon {
-      position: relative;
-      z-index: 2;
-      width: 2.65rem;
-      height: 2.65rem;
+    .card-open-icon, .tool-arrow {
       display: grid;
       place-items: center;
       border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
       border-radius: 50%;
-      background: color-mix(in srgb, currentColor 5%, transparent);
       transition: background-color 200ms linear, transform 360ms var(--ease-emphasized);
     }
 
-    .card-open-icon .material-symbols-rounded {
-      font-size: 1.2rem;
-      font-variation-settings: "FILL" 0, "wght" 520, "GRAD" 100, "opsz" 20;
+    .card-open-icon {
+      width: 2.65rem;
+      height: 2.65rem;
+      background: color-mix(in srgb, currentColor 5%, transparent);
     }
 
-    .hub-card:hover .card-open-icon {
-      transform: translate(2px, -2px);
+    .card-open-icon .material-symbols-rounded, .tool-arrow .material-symbols-rounded {
+      font-size: 1.2rem;
+      font-variation-settings: "FILL" 0, "wght" 500, "GRAD" 100, "opsz" 20;
+    }
+
+    .hub-card:hover :is(.card-open-icon, .tool-arrow) {
       background: color-mix(in srgb, currentColor 10%, transparent);
     }
 
@@ -489,7 +421,6 @@
       bottom: -3.5rem;
       z-index: 0;
       width: min(105%, 25rem);
-      color: currentColor;
       opacity: .17;
       pointer-events: none;
       transform: rotate(-4deg);
@@ -497,7 +428,6 @@
     }
 
     .map-card:hover .map-motif {
-      transform: rotate(-2deg) scale(1.025);
       opacity: .23;
     }
 
@@ -532,13 +462,7 @@
       border-radius: 50%;
     }
 
-    .featured-card:hover .orbital-motif {
-      transform: translate(-.5rem, -.5rem) scale(1.08);
-    }
-
-    .tools-section {
-      margin-top: clamp(1.25rem, 2.5vh, 2rem);
-    }
+    .tools-section { margin-top: .65rem; }
 
     .section-heading {
       margin-bottom: .7rem;
@@ -563,54 +487,16 @@
       font-size: .95rem;
     }
 
-    .tool-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: .75rem;
-    }
+    .tool-grid { gap: .75rem; }
 
     .tool-card {
       min-height: 7.75rem;
       padding: 1rem 1.1rem;
       display: grid;
-      grid-template-columns: auto 1fr auto;
-      grid-template-rows: auto;
+      grid-template-columns: auto minmax(0, 1fr) auto;
       align-items: center;
-      gap: .75rem 1rem;
+      gap: 1rem;
       border-radius: 1.75rem;
-    }
-
-    .tool-card:hover {
-      border-radius: 2.35rem 1.35rem 2.35rem 2.35rem;
-    }
-
-    .tool-invoice {
-      --card-bg: #ffddd3;
-      --card-ink: #49261c;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      .tool-invoice { --card-bg: #633b30; --card-ink: #ffeae3; }
-    }
-
-    .tool-plans {
-      --card-bg: var(--card-plans);
-      --card-ink: var(--card-plans-ink);
-    }
-
-    .tool-data {
-      --card-bg: var(--card-data);
-      --card-ink: var(--card-data-ink);
-    }
-
-    .tool-public {
-      --card-bg: var(--card-public);
-      --card-ink: var(--card-public-ink);
-    }
-
-    .tool-lot {
-      --card-bg: var(--card-lot);
-      --card-ink: var(--card-lot-ink);
     }
 
     .tool-icon {
@@ -618,8 +504,6 @@
       height: 3rem;
       display: grid;
       place-items: center;
-      grid-column: 1;
-      grid-row: 1;
       border-radius: 1.1rem;
       background: color-mix(in srgb, currentColor 11%, transparent);
     }
@@ -629,34 +513,11 @@
       font-variation-settings: "FILL" 1, "wght" 430, "GRAD" 75, "opsz" 28;
     }
 
-    .tool-arrow {
-      width: 2.5rem;
-      height: 2.5rem;
-      display: grid;
-      place-items: center;
-      grid-column: 3;
-      grid-row: 1;
-      justify-self: end;
-      border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
-      border-radius: 50%;
-      transition: background-color 200ms linear, transform 360ms var(--ease-emphasized);
-    }
-
-    .tool-arrow .material-symbols-rounded {
-      font-size: 1.2rem;
-      font-variation-settings: "FILL" 0, "wght" 500, "GRAD" 100, "opsz" 20;
-    }
-
-    .tool-card:hover .tool-arrow {
-      transform: translate(2px, -2px);
-      background: color-mix(in srgb, currentColor 10%, transparent);
-    }
+    .tool-arrow { width: 2.5rem; height: 2.5rem; }
 
     .tool-copy {
-      grid-column: 2;
-      grid-row: 1;
       min-width: 0;
-      align-self: center;
+      overflow-wrap: anywhere;
     }
 
     .tool-copy h3 {
@@ -706,18 +567,21 @@
       }
     }
 
-    .intro,
-    .featured-grid,
-    .tools-section {
-      animation: enter 700ms var(--ease-emphasized) both;
-    }
-
-    .featured-grid {
-      animation-delay: 70ms;
-    }
-
-    .tools-section {
-      animation-delay: 140ms;
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+      .intro, .featured-grid, .tools-section { animation: enter 700ms var(--ease-emphasized) both; }
+      .featured-grid { animation-delay: 70ms; }
+      .tools-section { animation-delay: 140ms; }
+      .login-dialog[open] { animation: enter 220ms var(--ease-emphasized) both; }
+      .hub-card:hover { transform: translateY(-3px); }
+      .hub-card:active { transform: scale(.985); }
+      .map-card:hover { border-radius: 2rem 3rem 2rem 3rem; }
+      .scene-card:hover { border-radius: 2.4rem 3rem 2.4rem 3rem; }
+      .portal-card:hover { border-radius: 3rem 2.4rem 3rem 2.4rem; }
+      .tool-card:hover { border-radius: 2.35rem 1.35rem 2.35rem 2.35rem; }
+      .hub-card:hover :is(.card-open-icon, .tool-arrow) { transform: translate(2px, -2px); }
+      .map-card:hover .map-motif { transform: rotate(-2deg) scale(1.025); }
+      .featured-card:hover .orbital-motif { transform: translate(-.5rem, -.5rem) scale(1.08); }
     }
 
     @media (min-width: 801px) and (max-width: 1100px) {
@@ -725,11 +589,7 @@
     }
 
     @media (max-width: 800px) {
-      .featured-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .tool-grid {
+      .featured-grid, .tool-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -743,15 +603,12 @@
       .top-app-bar {
         min-height: 4.75rem;
         padding-block: .85rem;
+        flex-wrap: wrap;
+        gap: .65rem 1rem;
       }
 
       .municipal-logo {
         width: 9.5rem;
-      }
-
-      .brand {
-        flex-wrap: wrap;
-        gap: .65rem 1rem;
       }
 
       .brand-divider {
@@ -772,14 +629,8 @@
         font-size: clamp(1.85rem, 7.5vw, 2.5rem);
       }
 
-      .featured-grid,
-      .tool-grid {
-        grid-template-columns: 1fr;
-      }
-
       .featured-card {
         min-height: 13.5rem;
-
       }
 
       .map-motif {
@@ -798,7 +649,7 @@
       }
     }
 
-    @media (min-width: 801px) and (max-height: 760px) {
+    @media (min-width: 801px) and (max-height: 840px) {
       .top-app-bar {
         min-height: 3.75rem;
         padding-block: .45rem;
@@ -822,7 +673,7 @@
       }
 
       .featured-card {
-        min-height: 13rem;
+        min-height: clamp(12rem, 27vh, 13rem);
         padding: 1.15rem 1.3rem;
       }
 
@@ -845,10 +696,6 @@
         font-size: .92rem;
       }
 
-      .tools-section {
-        margin-top: .9rem;
-      }
-
       .section-heading {
         margin-bottom: .5rem;
       }
@@ -864,7 +711,7 @@
     }
 
     @media (max-width: 420px) {
-      .brand {
+      .top-app-bar {
         gap: .65rem;
       }
 
@@ -881,15 +728,13 @@
       }
     }
 
-
     .org-copy { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; margin-top: .65rem; padding: .35rem .65rem; border: 1px solid var(--md-sys-color-outline-variant); border-radius: .85rem; }
     .org-copy code { font-size: 1rem; user-select: all; }
-    .org-copy button { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; font: inherit; font-size: .875rem; font-weight: 600; border: 0; border-radius: 999px; min-height: 2.75rem; padding: .4rem .65rem; color: var(--md-sys-color-primary); background: transparent; cursor: pointer; }
-    .org-copy button:hover { background: var(--md-sys-color-surface-container-highest); }
+    .org-copy button { gap: .35rem; padding: .4rem .65rem; color: var(--md-sys-color-primary); background: transparent; font-size: .875rem; font-weight: 600; }
     .org-copy .material-symbols-rounded { font-size: 1.125rem; }
     .org-domain { overflow-wrap: anywhere; }
     .login-steps .copy-feedback { font-size: .875rem; }
-    .copy-feedback:empty { display: none; }
+    .login-steps .copy-feedback:empty { margin: 0; }
     .permission-label {
       display: inline-flex;
       align-items: center;
@@ -905,24 +750,10 @@
     .tool-copy .permission-label { margin-top: .5rem; max-width: 100%; text-align: left; }
     .permission-label .material-symbols-rounded { font-size: 1rem; flex-shrink: 0; }
     .login-help-row { display: flex; justify-content: flex-end; margin-top: .35rem; }
-    .help-button, .dialog-close, .dialog-done {
-      border: 0;
-      font: inherit;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: .5rem;
-      min-height: 2.75rem;
-      border-radius: 999px;
-      transition: background-color 160ms ease;
-    }
     .help-button { padding: .5rem .85rem; font-size: .875rem; font-weight: 600; color: var(--md-sys-color-primary); background: transparent; }
     .help-button .material-symbols-rounded { font-size: 1.25rem; }
-    .help-button:hover, .dialog-close:hover { background: var(--md-sys-color-surface-container-highest); }
-    .help-button:focus-visible, .login-dialog button:focus-visible { outline: 3px solid var(--md-sys-color-primary); outline-offset: 3px; }
-    .login-help-row + .tools-section { margin-top: .65rem; }
-    html.dialog-open { overflow: hidden; }
+    .help-button:hover, .dialog-close:hover, .org-copy button:hover { background: var(--md-sys-color-surface-container-highest); }
+    html:has(.login-dialog[open]) { overflow: hidden; }
     .login-dialog {
       width: min(36rem, calc(100% - 1.5rem));
       max-height: calc(100dvh - 2rem);
@@ -936,7 +767,6 @@
       overscroll-behavior: contain;
     }
     .login-dialog::backdrop { background: rgb(0 0 0 / .45); }
-    .login-dialog[open] { animation: enter 220ms var(--ease-emphasized) both; }
     .dialog-heading { display: flex; align-items: start; gap: .75rem; }
     .dialog-heading > div { flex: 1; }
     .dialog-eyebrow { margin: 0 0 .5rem; font-size: .875rem; color: var(--md-sys-color-primary); font-weight: 600; }
@@ -945,7 +775,7 @@
     #login-help-intro { margin: 1rem 0; color: var(--md-sys-color-on-surface-variant); }
     .login-steps { list-style: none; padding: 0; margin: 1.5rem 0; counter-reset: step; }
     .login-steps li { display: flex; gap: .85rem; margin-top: 1.1rem; counter-increment: step; }
-    .login-steps li::before { content: counter(step); flex: 0 0 2rem; height: 2rem; display: grid; place-items: center; border-radius: .75rem; background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); font-weight: 650; }
+    .login-steps li::before { content: counter(step) / ""; flex: 0 0 2rem; height: 2rem; display: grid; place-items: center; border-radius: .75rem; background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); font-weight: 650; }
     .login-steps strong, .login-support strong { font-weight: 650; }
     .login-steps p, .login-support p { margin: .3rem 0 0; color: var(--md-sys-color-on-surface-variant); line-height: 1.5; }
     .login-support { padding: 1rem; border-radius: 1rem; background: var(--md-sys-color-surface-container-high); }
@@ -959,16 +789,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-      }
+      *, *::before, *::after { transition: none !important; }
     }
   </style>
 </head>
@@ -976,17 +797,16 @@
 <body>
   <a class="skip-link" href="#verktyg">Hoppa till kartverktygen</a>
 
-  <header class="top-app-bar" aria-label="Sidhuvud">
-    <div class="brand">
-      <img class="municipal-logo logo-light" src="https://hallstahammar.github.io/hub/Liggande%20logotyp.svg" alt="Hallstahammars kommun" onerror="this.hidden=true; document.querySelector('.brand-fallback').style.display='inline'">
-      <img class="municipal-logo logo-dark" src="https://hallstahammar.github.io/hub/Liggande%20logotyp%20white.svg" alt="Hallstahammars kommun" onerror="this.hidden=true; document.querySelector('.brand-fallback').style.display='inline'">
-      <span class="brand-fallback">Hallstahammars kommun</span>
-      <span class="brand-divider" aria-hidden="true"></span>
-      <span class="product-name">
-        <strong>Karthubben</strong>
-        <span>Kartor och geodata</span>
-      </span>
-    </div>
+  <header class="top-app-bar">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://hallstahammar.github.io/hub/Liggande%20logotyp%20white.svg">
+      <img class="municipal-logo" src="https://hallstahammar.github.io/hub/Liggande%20logotyp.svg" alt="Hallstahammars kommun">
+    </picture>
+    <span class="brand-divider" aria-hidden="true"></span>
+    <span class="product-name">
+      <strong>Karthubben</strong>
+      <span>Kartor och geodata</span>
+    </span>
   </header>
 
   <main class="page-shell" id="verktyg" tabindex="-1">
@@ -1013,12 +833,10 @@
           </span>
         </div>
 
-        <div>
-          <div class="featured-copy">
-            <p class="card-kicker">Utforska</p>
-            <h2>Kartan</h2>
-            <p>Se och utforska kommunens mest använda geodata.</p>
-          </div>
+        <div class="featured-copy">
+          <p class="card-kicker">Utforska</p>
+          <h2>Kartan</h2>
+          <p>Se och utforska kommunens mest använda geodata.</p>
         </div>
 
         <svg class="map-motif" viewBox="0 0 560 340" aria-hidden="true">
@@ -1043,12 +861,10 @@
           </span>
         </div>
 
-        <div>
-          <div class="featured-copy">
-            <p class="card-kicker">Planera och analysera</p>
-            <h2>Min scen</h2>
-            <p>Arbeta interaktivt med kommunen i 2D och 3D.</p>
-          </div>
+        <div class="featured-copy">
+          <p class="card-kicker">Planera och analysera</p>
+          <h2>Min scen</h2>
+          <p>Arbeta interaktivt med kommunen i 2D och 3D.</p>
         </div>
         <span class="orbital-motif" aria-hidden="true"></span>
       </a>
@@ -1064,12 +880,10 @@
           </span>
         </div>
 
-        <div>
-          <div class="featured-copy">
-            <p class="card-kicker">Hantera</p>
-            <h2>Portalen</h2>
-            <p>Ärenden, drift och underhåll inom GataPark.</p>
-          </div>
+        <div class="featured-copy">
+          <p class="card-kicker">Hantera</p>
+          <h2>Portalen</h2>
+          <p>Ärenden, drift och underhåll inom GataPark.</p>
         </div>
         <span class="orbital-motif" aria-hidden="true"></span>
       </a>
@@ -1092,10 +906,10 @@
           <span class="tool-icon">
             <span class="material-symbols-rounded" aria-hidden="true">architecture</span>
           </span>
-          <span class="tool-copy">
+          <div class="tool-copy">
             <h3>Digitala planer</h3>
             <p>Se kommunens planer samlade på ett ställe.</p>
-          </span>
+          </div>
           <span class="tool-arrow">
             <span class="material-symbols-rounded" aria-hidden="true">arrow_outward</span>
           </span>
@@ -1103,11 +917,11 @@
 
         <a class="hub-card tool-card tool-invoice" href="https://karta.hallstahammar.se/fakturaunderlag">
           <span class="tool-icon"><span class="material-symbols-rounded" aria-hidden="true">receipt_long</span></span>
-          <span class="tool-copy">
+          <div class="tool-copy">
             <h3>Fakturaunderlag</h3>
             <p>Skapa färdiga fakturaunderlag att skicka till ekonomi.</p>
             <span class="permission-label"><span class="material-symbols-rounded" aria-hidden="true">lock</span>Kräver behörighet</span>
-          </span>
+          </div>
           <span class="tool-arrow"><span class="material-symbols-rounded" aria-hidden="true">arrow_outward</span></span>
         </a>
 
@@ -1115,11 +929,11 @@
           <span class="tool-icon">
             <span class="material-symbols-rounded" aria-hidden="true">download</span>
           </span>
-          <span class="tool-copy">
+          <div class="tool-copy">
             <h3>Hämta data</h3>
             <p>Ladda ner kommunens geodata för vidare arbete.</p>
             <span class="permission-label"><span class="material-symbols-rounded" aria-hidden="true">lock</span>Kräver behörighet</span>
-          </span>
+          </div>
           <span class="tool-arrow">
             <span class="material-symbols-rounded" aria-hidden="true">arrow_outward</span>
           </span>
@@ -1129,10 +943,10 @@
           <span class="tool-icon">
             <span class="material-symbols-rounded" aria-hidden="true">public</span>
           </span>
-          <span class="tool-copy">
+          <div class="tool-copy">
             <h3>Publika kartan</h3>
             <p>Öppna kartan som är anpassad för externa besökare.</p>
-          </span>
+          </div>
           <span class="tool-arrow">
             <span class="material-symbols-rounded" aria-hidden="true">arrow_outward</span>
           </span>
@@ -1140,13 +954,27 @@
 
         <a class="hub-card tool-card tool-lot" href="https://karta.hallstahammar.se/tomtkartan">
           <span class="tool-icon">
-            <span class="material-symbols-rounded" aria-hidden="true">home_work</span>
+            <span class="material-symbols-rounded" aria-hidden="true">square_foot</span>
           </span>
-          <span class="tool-copy">
+          <div class="tool-copy">
             <h3>Tomtkartan</h3>
-            <p>Kartor för enklare bygglov som PDF.</p>
+            <p>Kartor för bygglov som PDF.</p>
             <span class="permission-label"><span class="material-symbols-rounded" aria-hidden="true">lock</span>Kräver behörighet</span>
+          </div>
+          <span class="tool-arrow">
+            <span class="material-symbols-rounded" aria-hidden="true">arrow_outward</span>
           </span>
+        </a>
+
+        <a class="hub-card tool-card tool-register" href="https://karta.hallstahammar.se/fr">
+          <span class="tool-icon">
+            <span class="material-symbols-rounded" aria-hidden="true">manage_search</span>
+          </span>
+          <div class="tool-copy">
+            <h3>Visa registeruppgifter</h3>
+            <p>Sök på fastighetsbeteckning.</p>
+            <span class="permission-label"><span class="material-symbols-rounded" role="img" aria-label="Kräver behörighet">lock</span>Under utveckling</span>
+          </div>
           <span class="tool-arrow">
             <span class="material-symbols-rounded" aria-hidden="true">arrow_outward</span>
           </span>
@@ -1156,65 +984,79 @@
   </main>
 
   <dialog class="login-dialog" id="login-help" aria-labelledby="login-help-title" aria-describedby="login-help-intro">
-    <div class="dialog-heading">
-      <div>
-        <p class="dialog-eyebrow">Min scen och Portalen</p>
-        <h2 id="login-help-title">Logga in med ditt kommunkonto</h2>
+    <form method="dialog">
+      <div class="dialog-heading">
+        <div>
+          <p class="dialog-eyebrow">Min scen och Portalen</p>
+          <h2 id="login-help-title">Logga in med ditt kommunkonto</h2>
+        </div>
+        <button class="dialog-close" type="submit" aria-label="Stäng inloggningshjälpen" autofocus><span class="material-symbols-rounded" aria-hidden="true">close</span></button>
       </div>
-      <button class="dialog-close" type="button" aria-label="Stäng inloggningshjälpen" autofocus><span class="material-symbols-rounded" aria-hidden="true">close</span></button>
-    </div>
-    <p id="login-help-intro">Du behöver tilldelad åtkomst i kommunens ArcGIS för att använda de här verktygen.</p>
-    <ol class="login-steps">
-      <li><div><strong>Välj kommunens organisation</strong><p>Om ArcGIS frågar efter organisation: välj ”Din ArcGIS-organisations URL”, skriv <strong>hallstahammar</strong> i fältet före <span class="org-domain">.maps.arcgis.com</span> och fortsätt. Har du redan sparat organisationen kan du välja den direkt.</p><div class="org-copy"><code>hallstahammar</code><button type="button" id="copy-organization" aria-label="Kopiera organisationsnamnet hallstahammar"><span class="material-symbols-rounded" aria-hidden="true">content_copy</span>Kopiera</button></div><p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p></div></li>
-      <li><div><strong>Välj organisationens inloggning</strong><p>Välj alternativet med kommunens eller organisationens namn.</p></div></li>
-      <li><div><strong>Använd ditt vanliga kommunkonto</strong><p>Logga in med samma konto som på jobbet och följ anvisningarna. Om du redan är inloggad kan vissa steg hoppas över.</p></div></li>
-    </ol>
-    <div class="login-support"><strong>Inloggad men kommer inte in?</strong><p>Ditt konto behöver rätt ArcGIS-licens och behörighet till verktyget. Kontakta kommunens GIS-ansvariga för hjälp med åtkomst eller organisationsadressen.</p></div>
-    <p class="login-scope">Den här hjälpen gäller Min scen och Portalen. Övriga verktyg kan ha en annan inloggning.</p>
-    <div class="dialog-actions"><button class="dialog-done" type="button">Stäng</button></div>
+      <p id="login-help-intro">Du behöver tilldelad åtkomst i kommunens ArcGIS för att använda de här verktygen.</p>
+      <ol class="login-steps">
+        <li>
+          <div>
+            <strong>Välj kommunens organisation</strong>
+            <p>Om ArcGIS frågar efter organisation: välj ”Din ArcGIS-organisations URL”, skriv <strong>hallstahammar</strong> i fältet före <span class="org-domain">.maps.arcgis.com</span> och fortsätt. Har du redan sparat organisationen kan du välja den direkt.</p>
+            <div class="org-copy">
+              <code>hallstahammar</code>
+              <button type="button" id="copy-organization" aria-label="Kopiera organisationsnamnet hallstahammar"><span class="material-symbols-rounded" aria-hidden="true">content_copy</span>Kopiera</button>
+            </div>
+            <p class="copy-feedback" id="copy-feedback" role="status"></p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Välj organisationens inloggning</strong>
+            <p>Välj alternativet med kommunens eller organisationens namn.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Använd ditt vanliga kommunkonto</strong>
+            <p>Logga in med samma konto som på jobbet och följ anvisningarna. Om du redan är inloggad kan vissa steg hoppas över.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="login-support"><strong>Inloggad men kommer inte in?</strong><p>Ditt konto behöver rätt ArcGIS-licens och behörighet till verktyget. Kontakta kommunens GIS-ansvariga för hjälp med åtkomst eller organisationsadressen.</p></div>
+      <p class="login-scope">Den här hjälpen gäller Min scen och Portalen. Övriga verktyg kan ha en annan inloggning.</p>
+      <div class="dialog-actions"><button class="dialog-done" type="submit">Stäng</button></div>
+    </form>
   </dialog>
 
   <script>
-    (() => {
-      const copyButton = document.getElementById('copy-organization');
-      const copyFeedback = document.getElementById('copy-feedback');
-      copyButton.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText('hallstahammar');
-          copyFeedback.textContent = 'Kopierat. Klistra in i organisationsfältet.';
-        } catch {
-          copyFeedback.textContent = 'Kunde inte kopiera. Skriv hallstahammar i organisationsfältet.';
-        }
-      });
-      const help = document.getElementById('login-help');
-      const helpButton = document.getElementById('login-help-open');
-      helpButton.addEventListener('click', () => {
-        copyFeedback.textContent = '';
-        help.showModal();
-        document.documentElement.classList.add('dialog-open');
-      });
-      help.querySelectorAll('.dialog-close, .dialog-done').forEach(button => {
-        button.addEventListener('click', () => help.close());
-      });
-      help.addEventListener('close', () => {
-        document.documentElement.classList.remove('dialog-open');
-        helpButton.focus({ preventScroll: true });
-      });
+    const help = document.getElementById('login-help');
+    const helpButton = document.getElementById('login-help-open');
+    const copyFeedback = document.getElementById('copy-feedback');
 
-      document.querySelectorAll('.hub-card[href]').forEach((element) => {
-        element.addEventListener('pointerdown', (event) => {
-          if (event.pointerType === 'mouse' && event.button !== 0) return;
-          const rect = element.getBoundingClientRect();
-          const ripple = document.createElement('span');
-          ripple.className = 'ripple';
-          ripple.style.left = `${event.clientX - rect.left}px`;
-          ripple.style.top = `${event.clientY - rect.top}px`;
-          element.appendChild(ripple);
-          ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
-        });
-      });
+    helpButton.addEventListener('click', () => {
+      copyFeedback.textContent = '';
+      help.showModal();
+    });
 
-    })();
+    document.getElementById('copy-organization').addEventListener('click', async () => {
+      const organization = help.querySelector('.org-copy code').textContent;
+      try {
+        await navigator.clipboard.writeText(organization);
+        copyFeedback.textContent = 'Kopierat. Klistra in i organisationsfältet.';
+      } catch {
+        copyFeedback.textContent = 'Kunde inte kopiera. Skriv ' + organization + ' i organisationsfältet.';
+      }
+    });
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    document.querySelector('main').addEventListener('pointerdown', event => {
+      const card = event.target.closest('a.hub-card');
+      if (!card || event.button !== 0 || reducedMotion.matches) return;
+      const rect = card.getBoundingClientRect();
+      const ripple = document.createElement('span');
+      ripple.className = 'ripple';
+      ripple.setAttribute('aria-hidden', 'true');
+      ripple.style.left = (event.clientX - rect.left) + 'px';
+      ripple.style.top = (event.clientY - rect.top) + 'px';
+      ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+      card.append(ripple);
+    });
   </script>
 </body>
 </html>
